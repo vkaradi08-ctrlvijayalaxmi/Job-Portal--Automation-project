@@ -1,0 +1,8 @@
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+<suite name="Job Portal Automation Suite">
+ <test name="Job Portal Functional Tests">
+  <classes>
+   <class name="com.jobportal.tests.JobPortalTests"/>
+  </classes>
+ </test>
+</suite>

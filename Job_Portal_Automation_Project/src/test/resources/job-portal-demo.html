@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>CareerConnect Demo Job Portal</title>
+<style>body{font-family:Arial;margin:35px;background:#f4f7fb;color:#1d2b3a}main{max-width:760px;margin:auto;background:white;padding:28px;border-radius:12px}
+input,button{padding:10px;margin:6px 4px;border:1px solid #ccd5df;border-radius:6px}button{background:#1457a6;color:white;cursor:pointer}
+.job{border:1px solid #dce3eb;padding:14px;margin:12px 0;border-radius:8px}.muted{color:#566}</style></head>
+<body><main><h1>CareerConnect</h1><p>Demo Job Portal for Software Testing Practice</p>
+<section id="login"><h2>Candidate Login</h2><input id="email" placeholder="Email" type="email">
+<input id="password" placeholder="Password" type="password"><button id="loginBtn">Login</button><p id="loginMessage" aria-live="polite"></p></section>
+<section id="jobs"><h2>Search Jobs</h2><input id="keyword" placeholder="Job title or skill"><button id="searchBtn">Search</button>
+<div id="jobResults"><article class="job" data-title="Java Developer"><h3>Java Developer</h3><p class="muted">Bengaluru · Full time</p><button class="applyBtn">Apply</button></article>
+<article class="job" data-title="QA Automation Tester"><h3>QA Automation Tester</h3><p class="muted">Remote · Full time</p><button class="applyBtn">Apply</button></article>
+<article class="job" data-title="Python Intern"><h3>Python Intern</h3><p class="muted">Pune · Internship</p><button class="applyBtn">Apply</button></article></div>
+<p id="searchMessage" aria-live="polite"></p><p id="applyMessage" aria-live="polite"></p></section></main>
+<script>
+document.getElementById('loginBtn').onclick=()=>{let e=document.getElementById('email').value,p=document.getElementById('password').value;
+document.getElementById('loginMessage').textContent=(e==='candidate@test.com'&&p==='Test@123')?'Login successful':'Invalid email or password';};
+document.getElementById('searchBtn').onclick=()=>{let q=document.getElementById('keyword').value.toLowerCase(),n=0;
+document.querySelectorAll('.job').forEach(j=>{let show=j.dataset.title.toLowerCase().includes(q);j.style.display=show?'block':'none';if(show)n++;});
+document.getElementById('searchMessage').textContent=n+' job(s) found';};
+document.querySelectorAll('.applyBtn').forEach(b=>b.onclick=()=>{document.getElementById('applyMessage').textContent='Application submitted for '+b.parentElement.dataset.title;});
+</script></body></html>
